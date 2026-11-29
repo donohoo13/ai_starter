@@ -122,6 +122,7 @@ In a project created from the template, this file is template residue: delete it
     `sdd init` refuses on the base of a shared repository, and `sdd status` and `sdd find`, run in a checkout that does not hold a shared repository's spec, refuse and name the worktree that holds it or the branch that commits it.
     `scripts/setup/gwt-add.sh` adopts the worktree the helper made to copy the local files and install dependencies, and, given a branch only `origin` has, checks it out tracking it instead of cutting a new branch of that name from `HEAD`.
     Section 5 of the SDD document holds the rules, including how a session moves into the worktree with Claude Code's `EnterWorktree` tool and without it, and section 14 says how an abandoned spec's worktree and branch are cleared.
+  - `.claude/settings.json` turns the `superpowers` plugin off, where it used to turn it on.
 - **Why**: the process suite is a way of working, not a project's payload.
   Installed once at user level it serves every repository and both tools from one source, where a copy in each project drifted and had to be carried across by hand.
   A context file that repeats a user-level one costs every session its lines twice, and standards that every project shares belong with the process, leaving a project only its own stack's choices.
@@ -157,6 +158,8 @@ In a project created from the template, this file is template residue: delete it
   `sdd-outline` wrote, approved and staged a shared repository's spec on whatever branch it started on, usually the base, because `sdd init --branch` only recorded the feature branch's name and `sdd-implement` created the branch four gates later.
   The pre-commit hook refused each gate commit on the base, a repository without that hook took the commit there, and the worktree `sdd-implement` then cut from the base held none of the staged files, so `sdd status` in it found no spec; up to four approvals sat uncommitted on the wrong branch of one machine.
   `gwt-add.sh` cut a new branch from `HEAD` when the branch existed only on the remote, so a spec pushed from one machine would have been forked, not picked up, on another.
+  `superpowers` brings a development process of its own: a session-start hook that asks for a skill before any response, and skills for brainstorming, planning, test-first work and review that fire at the same moments as a process installed at user level.
+  Two processes answering one request is worse than either, and the process is no longer the template's to choose.
 - **Adaptation notes**:
   - A project that keeps the suite keeps its own copies and takes none of this release's removals.
     One that moves to a user-level install deletes `.claude/skills/`, `.claude/agents/`, `.claude/sdd/` and the three batteries, renames `CLAUDE.md` to `AGENTS.md`, and names its worktree setup script in that file, since the user-level skills run one only when the context file names it.
@@ -226,6 +229,8 @@ In a project created from the template, this file is template residue: delete it
     A session started in the main checkout of a shared repository now gets a refusal from `sdd status <slug>` that names the spec's worktree, where it used to read the spec as missing.
     A project that keeps worktrees outside `.claude/worktrees/` says where in its context file, and the skills pass that as `--path`; one with its own worktree script names it in place of `scripts/setup/gwt-add.sh` in `sdd-outline`, `sdd-implement` and section 5 of the SDD document, and one with none deletes that line.
     A project that edited `sdd-outline`, `sdd-implement` or the SDD document merges the branch steps by hand, then runs `.claude/sdd/bin/sdd check-refs`.
+  - A project that works with `superpowers` keeps its `enabledPlugins` line at `true` and takes nothing from this change.
+    To turn it back on in one checkout only, set it to `true` in `.claude/settings.local.json`, which outranks the project file.
 
 ## v0.2.0 — 2026-10-22
 
